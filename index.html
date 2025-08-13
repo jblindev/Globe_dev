@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunlit Earth Globe — PWA (Local Texture)</title>
+<meta name="theme-color" content="#0b1020" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<style>
+  html, body { height:100%; margin:0; }
+  body { background:#0b1020; color:#e6eefc; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .topbar{ display:flex; gap:.75rem; align-items:center; padding:.75rem; border-bottom:1px solid #1f2a44; background:#0f162e; position:sticky; top:0; z-index:10 }
+  .spacer{ flex:1 }
+  label{ font-size:.9rem; opacity:.9 }
+  input, button{ background:#1b2747; color:#e6eefc; border:1px solid #26345e; border-radius:.5rem; padding:.45rem .6rem; }
+  input[type="checkbox"]{ width:1.1rem; height:1.1rem; vertical-align:middle }
+  button{ cursor:pointer }
+  #app{ position:fixed; inset:0; display:flex; flex-direction:column }
+  #viewport{ position:relative; flex:1; }
+  #canvas{ position:absolute; inset:0 }
+  .hint{ position:absolute; left:.5rem; bottom:.5rem; font-size:.8rem; opacity:.75; background:rgba(0,0,0,.35); padding:.25rem .5rem; border-radius:.4rem }
+  .loading{ position:absolute; inset:0; display:grid; place-items:center; color:#cbd5e1 }
+  .banner{ position:absolute; right:.5rem; bottom:2.2rem; background:#0c1738; border:1px dashed #3b4c7a; padding:.4rem .6rem; border-radius:.5rem; font-size:.8rem }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <strong>Sunlit Earth Globe — PWA</strong>
+    <div class="spacer"></div>
+    <label>Date <input id="dateInput" type="date"/></label>
+    <label>Time <input id="timeInput" type="time" step="60"/></label>
+    <button id="nowBtn">Now</button>
+    <label><input id="autoChk" type="checkbox" checked> Auto‑rotate</label>
+    <button id="replaceBtn" title="Replace earth.jpg with your own map">Replace texture…</button>
+  </div>
+  <div id="viewport">
+    <div id="canvas"></div>
+    <div id="loading" class="loading">Loading…</div>
+    <div class="hint">Drag to rotate • Scroll/pinch to zoom • Double‑click to reset</div>
+    <div class="banner" id="banner" style="display:none">Using built‑in <b>earth.jpg</b>. You can replace it with a real world map (2K equirectangular JPG/PNG).</div>
+  </div>
+</div>
+
+<!-- Three.js + controls (cached by SW after first load) -->
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+
+<!-- App code -->
+<script src="app.js"></script>
+
+<!-- Register service worker -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .catch(err => console.error('SW registration failed', err));
+  });
+}
+</script>
+</body>
+</html>
